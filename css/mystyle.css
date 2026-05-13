@@ -1,0 +1,317 @@
+/* ─── IMPORTACIÓN DE GOOGLE FONTS (Roboto y Dosis) ─── */
+@import url('https://fonts.googleapis.com/css2?family=Dosis:wght@400;600;700;800&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap');
+
+/* ─── VARIABLES DE DISEÑO ─── */
+:root {
+  --orange: #f5593d;
+  --text-dark: #333333;
+  --text-muted: #777777;
+  --bg-light: #f8f9fa;
+  --white: #ffffff;
+}
+
+/* ─── RESET GENERAL ─── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* Fuente Roboto asignada para todo el texto general por defecto */
+  font-family: 'Roboto', sans-serif;
+  color: var(--text-dark);
+  background-color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ─── CONTENEDOR SUPERIOR REPARADO (Unitono Sólido) ─── */
+.wrapper {
+  background-color: var(--orange) !important; /* Color fijo unitono para que no se corte */
+  background-image: none !important;          /* Eliminamos degradados/imágenes con conflictos */
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── FORZAR TRANSPARENCIA EN NAVBAR DE BOOTSTRAP ─── */
+header, 
+.navbar {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.navbar-brand {
+  color: var(--white) !important;
+  font-family: 'Dosis', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+
+.navbar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-family: 'Dosis', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  padding: 10px 15px !important;
+  transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-item.active .nav-link {
+  color: var(--white) !important;
+}
+
+/* ─── HERO ─── */
+.hero {
+  background: transparent !important;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+}
+
+.hero-text h1 {
+  font-family: 'Dosis', sans-serif; /* Dosis asignada a títulos */
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.hero-text p {
+  font-family: 'Roboto', sans-serif; /* Roboto para párrafos */
+}
+
+/* ─── FEATURES ─── */
+.features {
+  background: var(--white);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 50px 30px;
+  margin-top: 20px;
+}
+
+.feature-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.feature-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  background: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--white);
+  font-size: 1.25rem;
+}
+
+.feature-body h3 {
+  font-family: 'Dosis', sans-serif; /* Dosis asignada a títulos menores */
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: var(--text-dark);
+}
+
+.feature-body p {
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ─── ABOUT ─── */
+.about-section {
+  background: var(--bg-light);
+}
+
+.about-text h2 {
+  font-family: 'Dosis', sans-serif; /* Dosis asignada */
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.about-text p {
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.8;
+}
+
+/* ─── SCREENSHOTS ─── */
+.screenshots {
+  background: var(--white);
+}
+
+.section-title {
+  font-family: 'Dosis', sans-serif; /* Dosis asignada */
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.section-subtitle {
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.8;
+}
+
+/* ─── TESTIMONIALS ─── */
+.testimonials {
+  background: var(--bg-light);
+}
+
+.testimonials py-5 h2 {
+  font-family: 'Dosis', sans-serif;
+  font-weight: 800;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.testimonial-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 35px 30px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+  border: 1px solid #edf0f2;
+}
+
+.testimonial-card p {
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  font-style: italic;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.author-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #ccc;
+}
+
+.author-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.author-info strong {
+  display: block;
+  font-family: 'Dosis', sans-serif; /* Nombre del autor en Dosis */
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-dark);
+}
+
+.author-info span {
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ─── DOWNLOAD CTA (Unitono inferior para hacer juego) ─── */
+.download-cta {
+  background-color: var(--orange) !important;
+  background-image: none !important;
+  color: var(--white);
+}
+
+.download-cta h2 {
+  font-family: 'Dosis', sans-serif;
+  font-weight: 800;
+}
+
+.download-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.download-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: var(--white);
+  border-radius: 12px;
+  padding: 16px 30px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  min-width: 240px;
+}
+
+.download-btn:hover {
+  background: var(--white);
+  color: var(--text-dark);
+}
+
+.download-btn i {
+  font-size: 2rem;
+}
+
+.download-btn-text span {
+  font-family: 'Roboto', sans-serif;
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.download-btn-text strong {
+  display: block;
+  font-family: 'Dosis', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-top: 2px;
+}
+
+/* ─── CUSTOM FOOTER (Tus clases originales) ─── */
+.custom-footer {
+  background: #222222 !important;
+}
+
+.footer-text {
+  font-family: 'Roboto', sans-serif;
+  color: #999999 !important;
+  font-size: 0.85rem;
+}
+
+/* ─── RESPONSIVE / MEDIA QUERIES ─── */
+@media (max-width: 992px) {
+  .features-grid,
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .features-grid,
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+  .navbar-collapse {
+    background: rgba(0, 0, 0, 0.9);
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+}
